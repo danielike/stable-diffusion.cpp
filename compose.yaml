@@ -5,6 +5,7 @@ services:
       dockerfile: docker/Dockerfile.rocm
     image: stable-diffusion.cpp-rocm:local
     profiles: ["rocm"]
+    entrypoint: ["/sd.cpp/bin/sd-server"]
     devices:
       - /dev/kfd:/dev/kfd
       - /dev/dri:/dev/dri
@@ -13,7 +14,7 @@ services:
     ports:
       - "1234:1234"
     volumes:
-      - "~/models:/models"
+      - "~/models/stable-diffusion-cpp:/models"
       - "~/outputs:/outputs"
     command:
       - --listen-ip
@@ -31,12 +32,13 @@ services:
       dockerfile: docker/Dockerfile.vulkan
     image: stable-diffusion.cpp-vulkan:local
     profiles: ["vulkan"]
+    entrypoint: ["/sd.cpp/bin/sd-server"]
     devices:
       - /dev/dri:/dev/dri
     ports:
       - "1234:1234"
     volumes:
-      - "~/models:/models"
+      - "~/models/stable-diffusion-cpp:/models"
       - "~/outputs:/outputs"
     command:
       - --listen-ip

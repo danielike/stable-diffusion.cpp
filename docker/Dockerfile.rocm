@@ -19,7 +19,7 @@ ENV PATH="/opt/rocm/llvm/bin:$PATH"
 
 COPY . .
 
-ARG AMDGPU_TARGETS=""
+ARG AMDGPU_TARGETS="gfx1200"
 
 RUN cmake . -B ./build -G Ninja \
     -DCMAKE_C_COMPILER=clang \
